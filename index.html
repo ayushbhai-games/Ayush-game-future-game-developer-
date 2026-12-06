@@ -3,13 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Subway 3D Runner Ultimate - Ayush Brother</title>
+<title>Subway 3D Runner - Ayush Brother</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
   body { overflow: hidden; background: #0284c7; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
   canvas { display: block; width: 100vw; height: 100vh; }
 
-  /* Top HUD */
   #hud {
     position: absolute; top: 14px; left: 14px; right: 14px;
     display: flex; justify-content: space-between; pointer-events: none; z-index: 10;
@@ -26,28 +25,23 @@
     padding: 6px 20px; border-radius: 20px; font-weight: bold; display: none;
     box-shadow: 0 0 18px #38bdf8; z-index: 10; font-size: 14px;
   }
-
-  /* Bottom Branding Bar */
   #footer {
     position: absolute; bottom: 0; width: 100%; text-align: center;
     color: #facc15; background: rgba(15, 23, 42, 0.94); padding: 7px 5px;
     font-size: 12px; font-weight: 700; z-index: 10; border-top: 1px solid #334155;
-    letter-spacing: 0.5px;
   }
-
-  /* Animated Intro & Start Screen */
   #start-screen {
     position: absolute; inset: 0;
-    background: radial-gradient(circle at center, rgba(15,23,42,0.78), rgba(2,6,23,0.94));
+    background: radial-gradient(circle at center, rgba(15,23,42,0.75), rgba(2,6,23,0.94));
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     color: white; text-align: center; z-index: 50; padding: 20px;
   }
   .creator-badge {
     background: linear-gradient(90deg, #f59e0b, #ef4444, #8b5cf6);
-    padding: 8px 20px; border-radius: 25px; font-size: 13px; font-weight: 900;
-    letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 14px;
+    padding: 8px 18px; border-radius: 25px; font-size: 13px; font-weight: 900;
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px;
     box-shadow: 0 0 20px rgba(245, 158, 11, 0.7);
-    animation: popGlow 1.6s infinite alternate ease-in-out;
+    animation: popGlow 1.5s infinite alternate ease-in-out;
   }
   @keyframes popGlow {
     0% { transform: scale(0.96); box-shadow: 0 0 12px rgba(245, 158, 11, 0.5); }
@@ -56,22 +50,13 @@
   #start-screen h1 {
     font-size: 32px; color: #facc15; margin-bottom: 8px;
     text-shadow: 0 3px 10px rgba(0,0,0,0.8);
-    animation: slideDown 0.8s ease-out;
   }
-  @keyframes slideDown {
-    from { opacity: 0; transform: translateY(-25px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  #start-screen p {
-    font-size: 15px; margin-bottom: 26px; color: #e2e8f0; line-height: 1.5;
-  }
+  #start-screen p { font-size: 15px; margin-bottom: 26px; color: #e2e8f0; line-height: 1.5; }
   #start-btn {
     background: linear-gradient(45deg, #22c55e, #15803d); color: white; border: none;
     padding: 16px 44px; font-size: 20px; font-weight: 800; border-radius: 35px;
     cursor: pointer; box-shadow: 0 6px 24px rgba(34,197,94,0.7);
-    transition: transform 0.1s;
   }
-  #start-btn:active { transform: scale(0.94); }
 </style>
 </head>
 <body>
@@ -112,7 +97,6 @@
   window.addEventListener('resize', resize);
   resize();
 
-  // Rich Built-in Sound Effects Engine
   let audioCtx = null;
   function playSound(freq, type, dur, slideTo) {
     try {
@@ -164,7 +148,6 @@
     playSound(380, 'sine', 0.25, 720);
   }
 
-  // Swipe & Keyboard Controls
   let sx = 0, sy = 0;
   window.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
   window.addEventListener('touchend', e => {
@@ -206,14 +189,12 @@
 
   function drawWorld() {
     const horizonY = H * 0.34;
-    // Bright Sky
     const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
     sky.addColorStop(0, '#0284c7');
     sky.addColorStop(1, '#bae6fd');
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, W, horizonY);
 
-    // Distant City Skyline
     ctx.fillStyle = '#38bdf8';
     for (let i = 0; i < 12; i++) {
       const bw = W / 10;
@@ -221,14 +202,12 @@
       ctx.fillRect(i * bw - 10, horizonY - bh, bw - 4, bh);
     }
 
-    // Track Ground
     const ground = ctx.createLinearGradient(0, horizonY, 0, H);
     ground.addColorStop(0, '#334155');
     ground.addColorStop(1, '#0f172a');
     ctx.fillStyle = ground;
     ctx.fillRect(0, horizonY, W, H - horizonY);
 
-    // Side Buildings with Windows & Trees
     for (let z = 1500; z > 0; z -= 250) {
       const zz = (z - trackOffset % 250);
       if (zz <= 10) continue;
@@ -242,11 +221,23 @@
       ctx.fillStyle = '#fbbf24';
       ctx.fillRect(pR.x, pR.y - bh, bw, bh);
 
-      // Building Windows
       ctx.fillStyle = '#fef08a';
       ctx.fillRect(pL.x - bw * 0.75, pL.y - bh * 0.8, bw * 0.25, bh * 0.15);
       ctx.fillRect(pL.x - bw * 0.35, pL.y - bh * 0.8, bw * 0.25, bh * 0.15);
       ctx.fillRect(pR.x + bw * 0.15, pR.y - bh * 0.8, bw * 0.25, bh * 0.15);
       ctx.fillRect(pR.x + bw * 0.55, pR.y - bh * 0.8, bw * 0.25, bh * 0.15);
 
-      // Green Trees
+      ctx.fillStyle = '#16a34a';
+      ctx.beginPath();
+      ctx.arc(pL.x + 15 * pL.scale, pL.y - 35 * pL.scale, 28 * pL.scale, 0, Math.PI * 2);
+      ctx.arc(pR.x - 15 * pR.scale, pR.y - 35 * pR.scale, 28 * pR.scale, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    for (let z = 1500; z > 0; z -= 80) {
+      const zz = z - (trackOffset % 80);
+      if (zz <= 5) continue;
+      const l = project(-1.55, 0, zz);
+      const r = project(1.55, 0, zz);
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = Math.max(2, 10 * l.scale);
